@@ -26,3 +26,8 @@ desktop.ini
 # local backups (never upload these to htdocs)
 *.zip
 backup/
+
+# original photos: only the optimized .webp files belong in the site
+site/assets/img/*.jpg
+site/assets/img/*.jpeg
+site/assets/img/*.png
