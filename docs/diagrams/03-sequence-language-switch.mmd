@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor V as Visitor
+  participant L as Layout (language switch)
+  participant I as i18n.js
+  participant D as Dictionary file (i18n/kk.js)
+  participant S as storage.js
+  participant P as Page (DOM)
+  V->>L: click "KZ"
+  L->>I: setLanguage("kk", fromUser)
+  I->>D: import("../i18n/kk.js")
+  alt dictionary loaded
+    D-->>I: { key: text, ... }
+    I->>S: set("lang", "kk")
+    I->>I: history.replaceState(?lang=kk)
+    I->>P: apply(): textContent and attributes for every data-i18n element
+    I->>P: html lang="kk", title, meta description
+    I-->>L: listeners (buttons, theme label, date, counters)
+    L->>P: announce "Тіл қазақ тіліне ауыстырылды." (aria-live)
+  else load failed
+    D--xI: error
+    I-->>L: throw
+    L->>P: show localized toast, keep current language
+  end

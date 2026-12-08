@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor V as Visitor
+  participant F as contact.js
+  participant I as i18n.js
+  participant M as Visitor's email app
+  V->>F: press "Open in my email app"
+  F->>F: validate name, email, message
+  alt some fields invalid
+    F->>I: t(error keys)
+    F-->>V: error under each field, summary, focus first invalid field
+  else all valid
+    F->>F: build mailto: link (encodeURIComponent)
+    F->>M: open mailto: link
+    F-->>V: success message (nothing stored on the site)
+  end

@@ -1,0 +1,28 @@
+# tooling output
+node_modules/
+playwright-report/
+test-results/
+
+# secrets and credentials: never commit these
+.env
+.env.*
+*.pem
+*.key
+ftp-*.txt
+credentials*
+secrets*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editor: keep shared project settings, ignore the rest
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# local backups (never upload these to htdocs)
+*.zip
+backup/

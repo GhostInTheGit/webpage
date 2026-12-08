@@ -1,0 +1,6 @@
+flowchart LR
+  A["VS Code<br/>D:\MyWebpage"] -->|git push| B["GitHub<br/>GhostInTheGit/webpage"]
+  A -->|Live Server| T["Local test<br/>127.0.0.1:5500"]
+  A -->|"upload contents of site/<br/>(File Manager or FTP)"| D["InfinityFree<br/>htdocs"]
+  D --> E["https://nurzhan.freedev.app"]
+  E --> F["Visitor's browser"]

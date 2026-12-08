@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor Visitor as V
+actor "Instructor / TA" as I
+actor Recruiter as R
+actor Author as A
+V <|-- I
+V <|-- R
+rectangle "nurzhan.freedev.app" {
+  usecase "Browse pages" as UC1
+  usecase "Switch language\n(KZ, RU, EN, IT)" as UC2
+  usecase "Switch light / dark theme" as UC3
+  usecase "View education and subjects" as UC4
+  usecase "Filter projects by stage" as UC5
+  usecase "Send a message" as UC6
+  usecase "Validate form input" as UC7
+  usecase "Read privacy statement" as UC8
+  usecase "Update content and translations" as UC9
+  usecase "Deploy a release" as UC10
+}
+V --> UC1
+V --> UC2
+V --> UC3
+V --> UC4
+V --> UC5
+V --> UC6
+V --> UC8
+UC6 ..> UC7 : <<include>>
+A --> UC9
+A --> UC10
+@enduml

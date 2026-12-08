@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nurzhan</title>
+  <meta name="description" content="Nurzhan: Information Systems student at KBTU focused on machine learning.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+  <noscript>
+    <div class="noscript">
+      <p lang="kk">Сайттың жұмыс істеуі үшін JavaScript пен cookie қосыңыз.</p>
+      <p lang="ru">Для работы сайта включите JavaScript и cookie.</p>
+      <p lang="en">This website needs JavaScript and cookies. Please enable them.</p>
+      <p lang="it">Questo sito richiede JavaScript e i cookie. Attivali, per favore.</p>
+    </div>
+  </noscript>
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="column">
+      <header class="topbar" data-slot="topbar"></header>
+      <main id="main" class="note" tabindex="-1">
+        <header class="page-head">
+          <h1 data-i18n="home.greeting"></h1>
+          <p class="lead" data-i18n="home.lead"></p>
+          <ul class="tags" data-i18n-attr="aria-label:home.tags">
+            <li class="tag" data-i18n="tag.ml"></li>
+            <li class="tag" data-i18n="tag.data"></li>
+            <li class="tag" data-i18n="tag.is"></li>
+          </ul>
+        </header>
+
+        <figure class="graph" id="graph">
+          <figcaption class="graph-caption" data-i18n="graph.caption"></figcaption>
+        </figure>
+
+        <section class="callout" aria-labelledby="open-title">
+          <h2 class="callout-title" id="open-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 20V4.5"/><path d="M6 5h10l-1.8 3.5L16 12H6"/></svg><span data-i18n="home.open.title"></span></h2>
+          <p data-i18n="home.open.text"></p>
+          <a class="button" href="contact.html" data-i18n="home.open.cta"></a>
+        </section>
+
+        <section class="section" aria-labelledby="now-title">
+          <h2 id="now-title" data-i18n="home.now.title"></h2>
+          <ul class="plain-list">
+            <li data-i18n="home.now.projects"></li>
+            <li data-i18n="home.now.internship"></li>
+            <li data-i18n="home.now.study"></li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="next-title">
+          <h2 id="next-title" data-i18n="home.next.title"></h2>
+          <ul class="plain-list">
+            <li data-i18n="home.next.career"></li>
+            <li data-i18n="home.next.study"></li>
+          </ul>
+        </section>
+      </main>
+      <footer class="site-footer" data-slot="footer"></footer>
+    </div>
+  </div>
+  <div id="sr-status" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nurzhan</title>
+  <meta name="description" content="Nurzhan: Information Systems student at KBTU focused on machine learning.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="education">
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+  <noscript>
+    <div class="noscript">
+      <p lang="kk">Сайттың жұмыс істеуі үшін JavaScript пен cookie қосыңыз.</p>
+      <p lang="ru">Для работы сайта включите JavaScript и cookie.</p>
+      <p lang="en">This website needs JavaScript and cookies. Please enable them.</p>
+      <p lang="it">Questo sito richiede JavaScript e i cookie. Attivali, per favore.</p>
+    </div>
+  </noscript>
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="column">
+      <header class="topbar" data-slot="topbar"></header>
+      <main id="main" class="note" tabindex="-1">
+        <header class="page-head">
+          <h1 data-i18n="edu.title"></h1>
+          <p class="lead" data-i18n="edu.lead"></p>
+        </header>
+
+        <section class="section" aria-labelledby="where-title">
+          <h2 id="where-title" data-i18n="edu.where.title"></h2>
+          <article class="entry">
+            <div>
+              <p class="entry-kind" data-i18n="edu.uni.kind"></p>
+              <h3 data-i18n="edu.uni.name"></h3>
+              <dl class="facts">
+                <dt data-i18n="edu.major.label"></dt><dd data-i18n="edu.uni.major"></dd>
+                <dt data-i18n="edu.year.label"></dt><dd data-i18n="edu.uni.year"></dd>
+                <dt data-i18n="edu.city.label"></dt><dd data-i18n="edu.uni.city"></dd>
+              </dl>
+            </div>
+            <figure class="photo-slot" data-photo="edu.photo.uniAlt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12H4z"/><path d="M4 15.5l4.5-4 3.5 3 2.5-2 5.5 4.5"/><path d="M15.5 9.5h.01"/></svg>
+              <figcaption data-i18n="edu.photo.soon"></figcaption>
+            </figure>
+          </article>
+          <article class="entry">
+            <div>
+              <p class="entry-kind" data-i18n="edu.school.kind"></p>
+              <h3 data-i18n="edu.school.name"></h3>
+              <dl class="facts">
+                <dt data-i18n="edu.city.label"></dt><dd data-i18n="edu.school.city"></dd>
+              </dl>
+            </div>
+            <figure class="photo-slot" data-photo="edu.photo.schoolAlt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12H4z"/><path d="M4 15.5l4.5-4 3.5 3 2.5-2 5.5 4.5"/><path d="M15.5 9.5h.01"/></svg>
+              <figcaption data-i18n="edu.photo.soon"></figcaption>
+            </figure>
+          </article>
+        </section>
+
+        <section class="section" aria-labelledby="subjects-title">
+          <h2 id="subjects-title" data-i18n="edu.subjects.title"></h2>
+          <p class="section-intro"><span data-i18n="edu.subjects.intro"></span> <span class="count" id="subject-count"></span></p>
+          <ul class="subject-list" id="subject-list"></ul>
+        </section>
+      </main>
+      <footer class="site-footer" data-slot="footer"></footer>
+    </div>
+  </div>
+  <div id="sr-status" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

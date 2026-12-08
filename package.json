@@ -1,0 +1,13 @@
+{
+  "name": "nurzhan-webpage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dev checks for Nurzhan's personal website (TSIS #01). Optional: needs Node.js 20+. The website itself has no dependencies.",
+  "scripts": {
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "check": "node scripts/check-i18n.mjs && node scripts/check-site.mjs"
+  },
+  "license": "MIT"
+}

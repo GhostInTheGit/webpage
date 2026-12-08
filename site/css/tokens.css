@@ -1,0 +1,112 @@
+/* ==========================================================================
+   tokens.css: design tokens (colours, type, spacing). Change the look here.
+   Light: white, light grey, purple. Dark: black, dark grey, purple.
+   The theme follows the system setting unless the visitor picks one
+   (data-theme="light" | "dark" on <html>, set by js/theme-init.js).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* surfaces */
+  --bg: #ffffff;            /* note area */
+  --sidebar: #f5f5f7;       /* file explorer */
+  --surface: #f7f7f9;       /* callouts, list rows */
+  --surface-hover: #ededf2;
+  --border: #e3e3ea;
+
+  /* text */
+  --text: #222228;
+  --muted: #5f5f6b;         /* 6.4:1 on white */
+  --faint: #8b8b97;         /* decorative only, never body text */
+
+  /* accent (purple) */
+  --accent: #6a4bd0;        /* 6.0:1 on white */
+  --accent-hover: #5636bd;
+  --accent-soft: #efebfc;   /* tinted backgrounds */
+  --accent-line: #c9bdf3;
+  --on-accent: #ffffff;
+
+  /* states */
+  --ok: #17804a;
+  --ok-soft: #e6f5ec;
+  --amber: #8a5a00;
+  --amber-soft: #fbf1dc;
+  --danger: #b42318;
+
+  /* graph view */
+  --graph-edge: #d3cdea;
+  --graph-node: #b9b3cc;
+
+  /* type */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(2.1rem, 1.6rem + 2.2vw, 3rem);
+
+  /* layout */
+  --sidebar-w: 248px;
+  --topbar-h: 52px;
+  --measure: 42rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --radius: 8px;
+  --radius-sm: 5px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 140ms;
+  --slow: 320ms;
+}
+
+/* Dark theme values, shared by the explicit choice and the system preference. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0e10;
+  --sidebar: #19191c;
+  --surface: #1d1d21;
+  --surface-hover: #26262b;
+  --border: #2c2c32;
+  --text: #dedee4;
+  --muted: #a0a0ad;
+  --faint: #6f6f7c;
+  --accent: #a58bff;
+  --accent-hover: #bba7ff;
+  --accent-soft: #241f38;
+  --accent-line: #4b3f7a;
+  --on-accent: #0e0e10;
+  --ok: #5fd08f;
+  --ok-soft: #15291e;
+  --amber: #f0b54d;
+  --amber-soft: #2c2312;
+  --danger: #ff8178;
+  --graph-edge: #3a3550;
+  --graph-node: #55516a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0e0e10;
+    --sidebar: #19191c;
+    --surface: #1d1d21;
+    --surface-hover: #26262b;
+    --border: #2c2c32;
+    --text: #dedee4;
+    --muted: #a0a0ad;
+    --faint: #6f6f7c;
+    --accent: #a58bff;
+    --accent-hover: #bba7ff;
+    --accent-soft: #241f38;
+    --accent-line: #4b3f7a;
+    --on-accent: #0e0e10;
+    --ok: #5fd08f;
+    --ok-soft: #15291e;
+    --amber: #f0b54d;
+    --amber-soft: #2c2312;
+    --danger: #ff8178;
+    --graph-edge: #3a3550;
+    --graph-node: #55516a;
+  }
+}

@@ -1,0 +1,40 @@
+# .htaccess: server settings for InfinityFree (Apache). Upload with the site files.
+
+# 1. Force HTTPS. InfinityFree gives free subdomains a certificate but does not
+#    redirect http:// to https:// by itself (AC-30). The second condition avoids
+#    a redirect loop behind the host's proxy.
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Friendly 404 page (FR-12). It uses absolute paths, so it works at any URL depth.
+ErrorDocument 404 /404.html
+
+# 3. No directory listings; serve text as UTF-8 (NFR-10).
+Options -Indexes
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js
+AddType text/javascript .js
+AddType image/svg+xml .svg
+
+# 4. Security headers (NFR-05). The Content-Security-Policy only allows files
+#    from this site: no inline scripts or styles, no third-party requests.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# 5. Light caching for static files (NFR-06). HTML is not cached so updates show at once.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

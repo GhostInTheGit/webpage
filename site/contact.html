@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nurzhan</title>
+  <meta name="description" content="Nurzhan: Information Systems student at KBTU focused on machine learning.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+  <noscript>
+    <div class="noscript">
+      <p lang="kk">Сайттың жұмыс істеуі үшін JavaScript пен cookie қосыңыз.</p>
+      <p lang="ru">Для работы сайта включите JavaScript и cookie.</p>
+      <p lang="en">This website needs JavaScript and cookies. Please enable them.</p>
+      <p lang="it">Questo sito richiede JavaScript e i cookie. Attivali, per favore.</p>
+    </div>
+  </noscript>
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="column">
+      <header class="topbar" data-slot="topbar"></header>
+      <main id="main" class="note" tabindex="-1">
+        <header class="page-head">
+          <h1 data-i18n="contact.title"></h1>
+          <p class="lead" data-i18n="contact.lead"></p>
+        </header>
+
+        <section class="section" aria-labelledby="links-title">
+          <h2 id="links-title" data-i18n="contact.links.title"></h2>
+          <ul class="contact-links">
+            <li><span class="label" data-i18n="contact.email.label"></span><a data-contact="email" href="mailto:nurzhanabdyk@gmail.com">nurzhanabdyk@gmail.com</a></li>
+            <li><span class="label" data-i18n="contact.linkedin.label"></span><a href="https://linkedin.com/in/nurzhan-abdik-753b80343" target="_blank" rel="noopener noreferrer">linkedin.com/in/nurzhan-abdik-753b80343<span class="sr-only" data-i18n="common.newTab"></span></a></li>
+            <li><span class="label" data-i18n="contact.github.label"></span><a href="https://github.com/GhostInTheGit" target="_blank" rel="noopener noreferrer">github.com/GhostInTheGit<span class="sr-only" data-i18n="common.newTab"></span></a></li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="form-title">
+          <h2 id="form-title" data-i18n="form.title"></h2>
+          <p class="form-note" data-i18n="form.intro"></p>
+          <form class="form" id="contact-form" novalidate>
+            <div class="form-summary" id="form-summary" role="alert" hidden data-i18n="form.errorSummary"></div>
+            <div class="field">
+              <label for="name" data-i18n="form.name"></label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="email" data-i18n="form.email"></label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="email-hint email-error">
+              <p class="field-hint" id="email-hint" data-i18n="form.emailHint"></p>
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+            <div class="field">
+              <div class="field-row">
+                <label for="message" data-i18n="form.message"></label>
+                <span class="field-hint" id="message-counter" aria-hidden="true"></span>
+              </div>
+              <textarea id="message" name="message" maxlength="1000" required aria-describedby="message-hint message-error"></textarea>
+              <p class="field-hint" id="message-hint" data-i18n="form.messageHint"></p>
+              <p class="field-error" id="message-error" hidden></p>
+            </div>
+            <button class="button" type="submit" data-i18n="form.send"></button>
+            <p class="form-note" data-i18n="form.privacyNote"></p>
+            <p class="form-success" id="form-success" role="status" hidden data-i18n="form.success"></p>
+          </form>
+        </section>
+
+        <section class="section privacy" id="privacy" aria-labelledby="privacy-title">
+          <h2 id="privacy-title" data-i18n="privacy.title"></h2>
+          <ul class="plain-list">
+            <li data-i18n="privacy.collect"></li>
+            <li data-i18n="privacy.storage"></li>
+            <li data-i18n="privacy.cookies"></li>
+            <li data-i18n="privacy.form"></li>
+            <li data-i18n="privacy.logs"></li>
+            <li data-i18n="privacy.links"></li>
+          </ul>
+        </section>
+      </main>
+      <footer class="site-footer" data-slot="footer"></footer>
+    </div>
+  </div>
+  <div id="sr-status" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

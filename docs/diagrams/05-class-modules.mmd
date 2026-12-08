@@ -1,0 +1,67 @@
+classDiagram
+  direction LR
+  class main_js {
+    +start()
+  }
+  class i18n_js {
+    -dict
+    -fallback
+    -current
+    +init()
+    +detect() string
+    +setLanguage(code, options)
+    +t(key, vars) string
+    +apply(root)
+    +onChange(fn)
+  }
+  class layout_js {
+    +renderLayout(pageId)
+    +pageUrl(href) string
+    +announce(message)
+    +showToast(message)
+    -toggleTheme()
+    -openDrawer()
+    -closeDrawer()
+  }
+  class storage_js {
+    +get(key) string
+    +set(key, value)
+  }
+  class config_js {
+    SITE
+    LANGUAGES
+    PAGES
+  }
+  class content_js {
+    SUBJECTS
+    PROJECTS
+    STAGES
+    CLUBS
+    INTERESTS
+  }
+  class dom_js {
+    +h(tag, props, children)
+    +s(tag, props, children)
+    +icon(name)
+  }
+  class home_js { +init() }
+  class education_js { +init() }
+  class work_js { +init() -setFilter(id) }
+  class beyond_js { +init() }
+  class contact_js { +init() -validateField(name) -onSubmit(event) }
+  main_js --> layout_js
+  main_js --> i18n_js
+  main_js ..> home_js : dynamic import
+  main_js ..> education_js : dynamic import
+  main_js ..> work_js : dynamic import
+  main_js ..> beyond_js : dynamic import
+  main_js ..> contact_js : dynamic import
+  i18n_js --> storage_js
+  i18n_js --> config_js
+  layout_js --> i18n_js
+  layout_js --> storage_js
+  layout_js --> dom_js
+  education_js --> content_js
+  work_js --> content_js
+  beyond_js --> content_js
+  contact_js --> config_js

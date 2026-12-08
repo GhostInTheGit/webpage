@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nurzhan</title>
+  <meta name="description" content="Nurzhan: Information Systems student at KBTU focused on machine learning.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-page="work">
+  <a class="skip-link" href="#main" data-i18n="nav.skip"></a>
+  <noscript>
+    <div class="noscript">
+      <p lang="kk">Сайттың жұмыс істеуі үшін JavaScript пен cookie қосыңыз.</p>
+      <p lang="ru">Для работы сайта включите JavaScript и cookie.</p>
+      <p lang="en">This website needs JavaScript and cookies. Please enable them.</p>
+      <p lang="it">Questo sito richiede JavaScript e i cookie. Attivali, per favore.</p>
+    </div>
+  </noscript>
+  <div class="app">
+    <aside class="sidebar" data-slot="sidebar"></aside>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="column">
+      <header class="topbar" data-slot="topbar"></header>
+      <main id="main" class="note" tabindex="-1">
+        <header class="page-head">
+          <h1 data-i18n="work.title"></h1>
+          <p class="lead" data-i18n="work.lead"></p>
+        </header>
+
+        <section class="section" aria-labelledby="exp-title">
+          <h2 id="exp-title" data-i18n="work.exp.title"></h2>
+          <article class="entry">
+            <div>
+              <p class="entry-kind" data-i18n="work.exp.kind"></p>
+              <h3 data-i18n="work.exp.alfa.role"></h3>
+              <p data-i18n="work.exp.alfa.org"></p>
+            </div>
+            <p class="dates" data-i18n="work.exp.alfa.dates"></p>
+          </article>
+        </section>
+
+        <section class="section" aria-labelledby="projects-title">
+          <h2 id="projects-title" data-i18n="work.projects.title"></h2>
+          <p class="section-intro" data-i18n="work.projects.intro"></p>
+          <div class="filters" id="project-filters" role="group" data-i18n-attr="aria-label:work.filter.label"></div>
+          <p class="count" id="project-count" aria-live="polite"></p>
+          <ul class="project-list" id="project-list"></ul>
+          <p><span data-i18n="work.projects.more"></span> <a href="https://github.com/GhostInTheGit" target="_blank" rel="noopener noreferrer">github.com/GhostInTheGit<span class="sr-only" data-i18n="common.newTab"></span></a></p>
+        </section>
+      </main>
+      <footer class="site-footer" data-slot="footer"></footer>
+    </div>
+  </div>
+  <div id="sr-status" class="sr-only" aria-live="polite"></div>
+</body>
+</html>
