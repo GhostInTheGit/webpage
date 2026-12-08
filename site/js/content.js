@@ -4,10 +4,11 @@
  * To add a project: add an entry here and its "projects.pNN.title" key to all four dictionaries.
  */
 
-/* Completed subjects, in the order given by the author. */
-export const SUBJECTS = [
-  'linalg', 'calc1', 'calc2', 'discrete', 'ads',
-  'databases', 'statistics', 'iml', 'oop', 'webdev'
+/* Completed subjects in two unlabelled columns: mathematics, then programming and data.
+   Order inside each column follows the author's list. */
+export const SUBJECT_GROUPS = [
+  ['linalg', 'calc1', 'calc2', 'discrete', 'statistics', 'advstats'],
+  ['ads', 'databases', 'iml', 'oop', 'webdev']
 ];
 
 /* Project stages; the order is the filter order. */

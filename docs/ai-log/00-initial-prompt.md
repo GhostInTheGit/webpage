@@ -1,4 +1,4 @@
-# AI-01 · Initial prompt (first version of the website)
+# AI-02 · Initial prompt (first version of the website)
 
 - **Date:** 8 December 2026
 - **Tool:** Claude (claude.ai, linked to VS Code project folder D:\MyWebpage)

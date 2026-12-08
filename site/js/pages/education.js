@@ -1,19 +1,18 @@
 /*
- * pages/education.js: renders the completed-subjects list (FR-04) and its count.
+ * pages/education.js: renders the completed subjects (FR-04) as two lists
+ * side by side: mathematics on the left, programming and data on the right.
  */
 import { h } from '../dom.js';
-import { t, onChange } from '../i18n.js';
-import { SUBJECTS } from '../content.js';
+import { SUBJECT_GROUPS } from '../content.js';
 
 export function init() {
-  const list = document.getElementById('subject-list');
-  const count = document.getElementById('subject-count');
-  if (!list) return;
+  const host = document.getElementById('subject-columns');
+  if (!host) return;
 
-  list.replaceChildren(...SUBJECTS.map((id) => h('li', { class: 'subject' },
-    h('h3', { class: 'subject-name', dataset: { i18n: `subjects.${id}.name` } }),
-    h('p', { class: 'subject-desc', dataset: { i18n: `subjects.${id}.desc` } })
+  host.replaceChildren(...SUBJECT_GROUPS.map((group) => h('ul', { class: 'subject-list' },
+    group.map((id) => h('li', { class: 'subject' },
+      h('h3', { class: 'subject-name', dataset: { i18n: `subjects.${id}.name` } }),
+      h('p', { class: 'subject-desc', dataset: { i18n: `subjects.${id}.desc` } })
+    ))
   )));
-
-  onChange(() => { if (count) count.textContent = t('edu.subjects.count', { n: SUBJECTS.length }); });
 }

@@ -1,9 +1,10 @@
-Photos for the Education page go here.
+Photos used on the Education page.
 
-1. Export each photo as WebP (or JPEG), about 1200 px wide, under 200 KB.
-2. Remove location data (EXIF) before adding it. Only photos you took or may use.
-3. Suggested names: kbtu.webp and school-54.webp
-4. In education.html, replace the icon and caption inside the matching
-   <figure class="photo-slot" ...> with, for example:
-   <img src="assets/img/kbtu.webp" width="1200" height="900" loading="lazy" alt="" data-i18n-attr="alt:edu.photo.uniAlt">
-   (use alt:edu.photo.schoolAlt for the school photo)
+kbtu.webp       KBTU main building. Source: KBTU official website,
+                https://kbtu.edu.kz/ru/ob-universitete/o-nas (credited on the page)
+school-54.webp  School-Lyceum No. 54, Astana (author's own photo)
+
+The .webp files are the ones the site uses: 1280 px wide, metadata (EXIF, location) removed.
+To replace a photo: export it about 1280 px wide, remove location data, save as WebP or JPEG,
+and update the src, width and height of the matching <img> in education.html.
+Original .jpg files do not need to be uploaded to the host.

@@ -46,9 +46,11 @@
                 <dt data-i18n="edu.city.label"></dt><dd data-i18n="edu.uni.city"></dd>
               </dl>
             </div>
-            <figure class="photo-slot" data-photo="edu.photo.uniAlt">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12H4z"/><path d="M4 15.5l4.5-4 3.5 3 2.5-2 5.5 4.5"/><path d="M15.5 9.5h.01"/></svg>
-              <figcaption data-i18n="edu.photo.soon"></figcaption>
+            <figure class="entry-photo photo-kbtu">
+              <img src="assets/img/kbtu.webp" width="1280" height="720" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:edu.photo.uniAlt">
+              <figcaption class="photo-credit">
+                <a href="https://kbtu.edu.kz/ru/ob-universitete/o-nas" target="_blank" rel="noopener noreferrer"><span data-i18n="edu.photo.uniCredit"></span><span class="sr-only" data-i18n="common.newTab"></span></a>
+              </figcaption>
             </figure>
           </article>
           <article class="entry">
@@ -59,17 +61,16 @@
                 <dt data-i18n="edu.city.label"></dt><dd data-i18n="edu.school.city"></dd>
               </dl>
             </div>
-            <figure class="photo-slot" data-photo="edu.photo.schoolAlt">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v12H4z"/><path d="M4 15.5l4.5-4 3.5 3 2.5-2 5.5 4.5"/><path d="M15.5 9.5h.01"/></svg>
-              <figcaption data-i18n="edu.photo.soon"></figcaption>
+            <figure class="entry-photo photo-school">
+              <img src="assets/img/school-54.webp" width="1280" height="576" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:edu.photo.schoolAlt">
             </figure>
           </article>
         </section>
 
         <section class="section" aria-labelledby="subjects-title">
           <h2 id="subjects-title" data-i18n="edu.subjects.title"></h2>
-          <p class="section-intro"><span data-i18n="edu.subjects.intro"></span> <span class="count" id="subject-count"></span></p>
-          <ul class="subject-list" id="subject-list"></ul>
+          <p class="section-intro" data-i18n="edu.subjects.intro"></p>
+          <div class="subject-columns" id="subject-columns"></div>
         </section>
       </main>
       <footer class="site-footer" data-slot="footer"></footer>

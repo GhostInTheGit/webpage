@@ -326,34 +326,47 @@
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
 
-.photo-slot {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 0.4rem;
-  width: 168px;
-  aspect-ratio: 4 / 3;
-  margin: 0;
-  border: 1px dashed var(--accent-line);
-  border-radius: var(--radius-sm);
+/* Photo banner across the top of an education card. */
+.entry-photo {
+  grid-column: 1 / -1;
+  order: -1;
+  margin: -1.25rem -1.25rem 0;
+  aspect-ratio: 12 / 5;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
   background: var(--surface);
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-align: center;
 }
-.photo-slot svg { width: 26px; height: 26px; color: var(--faint); }
-.photo-slot img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm); }
+.entry-photo { position: relative; }
+.entry-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Credit for photos the author did not take (PR-02). */
+.photo-credit {
+  position: absolute;
+  right: 0.5rem; bottom: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: rgba(14, 14, 16, 0.72);
+  font-size: 0.75rem;
+}
+.photo-credit a { color: #ffffff; text-decoration: none; }
+.photo-credit a:hover { color: #ffffff; text-decoration: underline; }
+.photo-kbtu img { object-position: 50% 45%; }
+.photo-school img { object-position: 50% 50%; }
 
 @media (max-width: 560px) {
   .entry { grid-template-columns: minmax(0, 1fr); }
-  .photo-slot { width: 100%; aspect-ratio: 16 / 9; }
+  .entry-photo { aspect-ratio: 16 / 9; }
 }
 
-.subject-list {
-  list-style: none;
+.subject-columns {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 2rem;
+  align-items: start;
+}
+.subject-list { list-style: none; display: grid; gap: 1.25rem; }
+@media (max-width: 640px) {
+  .subject-columns { grid-template-columns: minmax(0, 1fr); }
 }
 .subject-name { font-size: var(--step-0); font-weight: 620; }
 .subject-desc { margin-top: 0.2rem; color: var(--muted); font-size: var(--step--1); line-height: 1.5; }
