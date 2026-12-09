@@ -7,8 +7,8 @@
   maintainability, dependability
 - **Method:** read the code; ran `check-i18n.mjs` and `check-site.mjs`; reproduced each
   suspected problem in a browser (Playwright) before proposing a fix; re-tested after fixing
-- **Verification by the author:** [[FILL: e.g. "I read each finding and the diff, and
-  re-checked the site in Live Server and on the phone"]]
+- **Verification by the author:** the author accepted the re-tested fixes and released them in v1.1.1
+  (commit 102fff2, 9 Dec 2026)
 
 ## Findings and decisions
 

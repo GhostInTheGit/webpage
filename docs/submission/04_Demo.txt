@@ -3,9 +3,9 @@ Vibe-coding platform: Claude (claude.ai and the Claude desktop app, model claude
 
 Public HTTPS URL:     https://nurzhan.freedev.app
 Repository:           https://github.com/GhostInTheGit/webpage  (public)
-Final commit:         [[FILL: commit ID of the v1.1.1 commit]]
+Final commit:         102fff2 (tag v1.1.1)
 Release tag:          v1.1.1  (earlier releases: v1.0.0 = e5ba6d8, v1.1.0 = 466e80b)
-Launch date:          8 December 2026 (v1.0.0); final update [[FILL: date of the v1.1.1 upload]]
+Launch date:          8 December 2026 (v1.0.0); final update 9 December 2026 (v1.1.1)
 
 Test credentials:     none. The site has no login and no private area.
 

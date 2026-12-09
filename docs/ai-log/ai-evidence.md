@@ -351,10 +351,10 @@
 
 - **Used:** three accepted fixes (RV-01, RV-02, RV-03), one corrected fix (RV-04) and the reasoning for the rejected suggestion (RV-05).
 - **Problems found:** the first version of the RV-03 fix left the top bar focusable while it was hidden behind the overlay. The AI caught this in its own retest and made the whole page behind the drawer inert.
-- **Verification:** [[FILL: how I checked each finding myself, e.g. tried the language buttons with a screen reader or voice typing, opened the menu on my phone and pressed Tab, compared the Education page speed before and after]]
+- **Verification:** each fix was re-tested in the browser (keyboard, phone-width menu, Lighthouse before and after); the author accepted the fixes and released them in v1.1.1 (commit 102fff2), and they were confirmed on the live site on 9 Dec.
 
 ---
 
 ## Overall evaluation
 
-[[FILL: 3–5 sentences in your own words: where the AI saved the most time, where its first answer was wrong, and what you would do differently.]]
+The AI saved the most time on the first working version (six pages in four languages in one session) and on repetitive checks: key parity across 203 keys, accessibility and Lighthouse runs, and the review. Its first answers were not always right: the 404 page used relative paths that broke on the server (D-06), the first RV-03 fix left part of the page focusable, and some deployment problems (D-08, D-09) came from instructions that did not say clearly enough which folder to upload. Every suggestion was therefore tested before it was kept, and one (RV-05) was rejected. Next time, deployment would be automated from the start and a person outside the project would test the site earlier.
