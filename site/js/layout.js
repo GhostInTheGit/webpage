@@ -1,6 +1,7 @@
 /*
  * layout.js: shared sidebar, top bar and footer, rendered once for every page
- * (DD-06), plus the mobile drawer, the language switch and the theme toggle.
+ * (DD-06), plus the sidebar toggle (collapsible on desktop, a drawer on
+ * phones), the language switch and the theme toggle.
  */
 import { h, icon } from './dom.js';
 import { t, getLanguage, setLanguage, onChange } from './i18n.js';
@@ -18,7 +19,7 @@ export function renderLayout(pageId) {
   renderTopbar(pageId);
   renderFooter();
   setupDrawer();
-  onChange(() => { updateThemeButton(); updateLangButtons(); renderUpdatedDate(); });
+  onChange(() => { updateThemeButton(); updateLangButtons(); renderUpdatedDate(); updateMenuButton(); });
 }
 
 /* ---------- sidebar ---------- */
@@ -51,12 +52,7 @@ function renderSidebar(pageId) {
     list
   );
 
-  const status = h('p', { class: 'status' },
-    h('span', { class: 'status-dot', 'aria-hidden': 'true' }),
-    h('span', { dataset: { i18n: 'status.open' } })
-  );
-
-  slot.replaceChildren(head, nav, status);
+  slot.replaceChildren(head, nav);
 }
 
 /* ---------- top bar ---------- */
@@ -69,9 +65,8 @@ function renderTopbar(pageId) {
   menuButton = h('button', {
     class: 'icon-btn menu-btn', type: 'button',
     'aria-controls': 'sidebar', 'aria-expanded': 'false',
-    dataset: { i18nAttr: 'aria-label:nav.open' },
-    onclick: openDrawer
-  }, icon('menu'));
+    onclick: onMenuButton
+  }, icon('sidebar'));
 
   const crumbs = h('nav', { class: 'crumbs', dataset: { i18nAttr: 'aria-label:nav.breadcrumb' } },
     h('a', { class: 'crumb-root', href: pageUrl('index.html'), dataset: { i18n: 'brand.name' } }),
@@ -95,6 +90,7 @@ function renderTopbar(pageId) {
 
   slot.replaceChildren(menuButton, crumbs, h('div', { class: 'topbar-actions' }, langSwitch, themeButton));
   updateThemeButton();
+  updateMenuButton();
 }
 
 async function chooseLanguage(code) {
@@ -164,7 +160,9 @@ function renderUpdatedDate() {
   el.textContent = t('footer.updated', { date });
 }
 
-/* ---------- mobile drawer (AC-05, AC-06) ---------- */
+/* ---------- sidebar: collapsible on desktop, drawer on phones (AC-05, AC-06) ---------- */
+
+const desktop = matchMedia('(min-width: 900px)');
 
 function setupDrawer() {
   const scrim = document.querySelector('.scrim');
@@ -175,19 +173,50 @@ function setupDrawer() {
   document.querySelector('[data-slot="sidebar"]')?.addEventListener('click', (event) => {
     if (event.target.closest('a')) closeDrawer({ restoreFocus: false });
   });
-  matchMedia('(min-width: 900px)').addEventListener('change', (e) => { if (e.matches) closeDrawer({ restoreFocus: false }); });
+  desktop.addEventListener('change', (e) => {
+    if (e.matches) closeDrawer({ restoreFocus: false });
+    updateMenuButton();
+  });
+}
+
+function onMenuButton() {
+  if (desktop.matches) toggleSidebar();
+  else openDrawer();
+}
+
+/* Desktop: hide or show the sidebar; the choice is remembered (storage key "sidebar"). */
+function toggleSidebar() {
+  const collapsed = document.documentElement.classList.toggle('sidebar-collapsed');
+  storage.set('sidebar', collapsed ? 'collapsed' : 'open');
+  updateMenuButton();
+}
+
+function updateMenuButton() {
+  if (!menuButton) return;
+  let expanded;
+  let key;
+  if (desktop.matches) {
+    expanded = !document.documentElement.classList.contains('sidebar-collapsed');
+    key = expanded ? 'nav.sidebarHide' : 'nav.sidebarShow';
+  } else {
+    expanded = document.body.classList.contains('nav-open');
+    key = expanded ? 'nav.close' : 'nav.open';
+  }
+  menuButton.setAttribute('aria-expanded', String(expanded));
+  menuButton.setAttribute('aria-label', t(key));
+  menuButton.setAttribute('title', t(key));
 }
 
 function openDrawer() {
   document.body.classList.add('nav-open');
-  menuButton?.setAttribute('aria-expanded', 'true');
+  updateMenuButton();
   document.querySelector('#sidebar .nav-link')?.focus();
 }
 
 function closeDrawer({ restoreFocus = true } = {}) {
   if (!document.body.classList.contains('nav-open')) return;
   document.body.classList.remove('nav-open');
-  menuButton?.setAttribute('aria-expanded', 'false');
+  updateMenuButton();
   if (restoreFocus) menuButton?.focus();
 }
 

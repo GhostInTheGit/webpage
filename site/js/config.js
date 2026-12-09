@@ -2,7 +2,7 @@
  * config.js: site-wide settings. Edit here, not in the pages.
  */
 export const SITE = {
-  lastUpdated: '2026-12-08',          // shown in the footer, formatted per language
+  lastUpdated: '2026-12-09',          // shown in the footer, formatted per language
   email: 'nurzhanabdyk@gmail.com',
   linkedin: 'https://linkedin.com/in/nurzhan-abdik-753b80343',
   github: 'https://github.com/GhostInTheGit',

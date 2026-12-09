@@ -75,10 +75,12 @@ a:hover { color: var(--accent-hover); }
 /* ---------- app shell ---------- */
 
 .app {
+  --sb: var(--sidebar-w);
   display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-columns: var(--sb) minmax(0, 1fr);
   min-height: 100vh;
-  background: linear-gradient(to right, var(--sidebar) var(--sidebar-w), var(--bg) 0);
+  background: linear-gradient(to right, var(--sidebar) var(--sb), var(--bg) 0);
+  transition: grid-template-columns var(--slow) var(--ease);
 }
 
 .sidebar {
@@ -169,8 +171,17 @@ a:hover { color: var(--accent-hover); }
   .nav-open { overflow: hidden; }
 }
 
+/* ---------- desktop: the sidebar can be hidden; the note column stays centred ---------- */
+
 @media (min-width: 900px) {
-  .menu-btn, .drawer-close { display: none !important; }
+  .drawer-close { display: none !important; }
+  .sidebar-collapsed .app { --sb: 0px; }
+  .sidebar-collapsed .sidebar {
+    visibility: hidden;
+    padding-inline: 0;
+    border-right-width: 0;
+    overflow: hidden;
+  }
 }
 
 /* ---------- motion preference ---------- */

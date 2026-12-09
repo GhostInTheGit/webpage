@@ -31,10 +31,12 @@ const SAME_OK = new Set([
   'brand.name', 'form.counter', 'interest.ufc', 'contact.email.label',
   'contact.linkedin.label', 'contact.github.label', 'graph.alfa', 'graph.me',
   'graph.kbtu', 'graph.ml', 'interest.ml', 'tag.ml', 'edu.uni.name', 'edu.uni.city',
-  'edu.school.city', 'nav.home', 'nav.privacy', 'privacy.title', 'footer.copyright'
+  'edu.school.city', 'nav.home', 'nav.privacy', 'privacy.title', 'footer.copyright',
+  'tag.data', 'interest.films.gits.title', 'interest.films.lock.title', 'interest.films.departures.title',
+  'interest.ufc.volk.title', 'interest.ufc.merab.title', 'interest.ufc.strickland.title'
 ]);
 // Kazakh strings that legitimately contain no Kazakh-specific letters.
-const KK_PLAIN_OK = new Set(['work.projects.more']);
+const KK_PLAIN_OK = new Set(['work.projects.more', 'interest.ufc.volk.title', 'interest.ufc.merab.title']);
 const MARKER = /\[\[FILL|\bTODO\b|\bTBD\b|lorem ipsum/i;
 const PLACEHOLDER = /\{(\w+)\}/g;
 const KAZAKH_LETTERS = /[ӘәҒғҚқҢңӨөҰұҮүҺһІі]/;
