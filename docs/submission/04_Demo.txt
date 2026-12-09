@@ -1,0 +1,30 @@
+Software Engineering 1 - TSIS #01 - Abdik Nurzhan
+Vibe-coding platform: Claude (claude.ai and the Claude desktop app, model claude-opus-5-5)
+
+Public HTTPS URL:     https://nurzhan.freedev.app
+Repository:           https://github.com/GhostInTheGit/webpage  (public)
+Final commit:         [[FILL: commit ID of the v1.1.1 commit]]
+Release tag:          v1.1.1  (earlier releases: v1.0.0 = e5ba6d8, v1.1.0 = 466e80b)
+Launch date:          8 December 2026 (v1.0.0); final update [[FILL: date of the v1.1.1 upload]]
+
+Test credentials:     none. The site has no login and no private area.
+
+Pages:                Home, Education, Work & Projects, Beyond Class, Contact (with privacy
+                      statement), custom 404 page
+Languages:            Kazakh (KZ), Russian (RU), English (EN), Italian (IT); switch on every
+                      page, choice remembered; direct links with ?lang=kk|ru|en|it
+How to try it:        open the URL, switch languages in the top bar, toggle light/dark theme,
+                      hide/show the sidebar (desktop) or open the menu (phone), open the
+                      interest buttons on Beyond Class, filter projects by stage on
+                      Work & Projects, submit the contact form empty to see validation
+
+Known limitations:
+- The contact form does not send email itself: it opens the visitor's own email app with the
+  message prepared (privacy by design, no server code). Delivery depends on that app; the
+  author's own Outlook-to-Gmail test is still open (defect D-07).
+- Text is filled in by JavaScript; with JavaScript off the site shows a notice in four
+  languages. The free host also requires JavaScript and a cookie (__test) for its browser check.
+- The free host throttles rapid bursts of requests (502 on scripted bursts); normal browsing
+  is not affected.
+- Tested in Chromium-based browsers (desktop and phone); Firefox and Safari not tested.
+- The Italian text is AI-assisted and awaits review by a native-level speaker.

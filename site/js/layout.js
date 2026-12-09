@@ -79,7 +79,7 @@ function renderTopbar(pageId) {
       type: 'button',
       lang: lang.code,
       title: lang.name,
-      'aria-label': lang.name,
+      'aria-label': `${lang.label} (${lang.name})`, // contains the visible code: WCAG 2.5.3
       'aria-pressed': 'false',
       dataset: { lang: lang.code },
       onclick: () => chooseLanguage(lang.code)
@@ -209,6 +209,7 @@ function updateMenuButton() {
 
 function openDrawer() {
   document.body.classList.add('nav-open');
+  setBackgroundInert(true);
   updateMenuButton();
   document.querySelector('#sidebar .nav-link')?.focus();
 }
@@ -216,8 +217,15 @@ function openDrawer() {
 function closeDrawer({ restoreFocus = true } = {}) {
   if (!document.body.classList.contains('nav-open')) return;
   document.body.classList.remove('nav-open');
+  setBackgroundInert(false);
   updateMenuButton();
   if (restoreFocus) menuButton?.focus();
+}
+
+/* Keyboard focus stays inside the open drawer: the page behind the overlay cannot be
+   focused. The drawer's own close button and Escape close it (review finding RV-03). */
+function setBackgroundInert(on) {
+  for (const el of document.querySelectorAll('.column, .skip-link')) el.inert = on;
 }
 
 /* ---------- announcements ---------- */

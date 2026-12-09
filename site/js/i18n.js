@@ -100,16 +100,23 @@ export async function setLanguage(code, { fromUser = false } = {}) {
   for (const fn of listeners) fn(next);
 }
 
-/** First load: English fallback plus the detected language. Never leaves the page untranslated. */
+/**
+ * First load: English fallback plus the detected language. Never leaves the page
+ * untranslated. Returns true if the wanted language failed and English is shown
+ * instead, so the caller can tell the visitor (NFR-09, review finding RV-01).
+ */
 export async function init() {
   try {
     fallback = await load(DEFAULT_LANG);
   } catch {
     fallback = {};
   }
+  const wanted = detect();
   try {
-    await setLanguage(detect());
+    await setLanguage(wanted);
+    return false;
   } catch {
     await setLanguage(DEFAULT_LANG);
+    return wanted !== DEFAULT_LANG;
   }
 }

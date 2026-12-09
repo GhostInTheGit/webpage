@@ -1,0 +1,28 @@
+To:      kibo.kz.contact.01@gmail.com
+Subject: Software Engineering - TSIS #01 - Abdik Nurzhan
+(Do not copy z.aldamuratov@kbtu.kz.)
+
+Attach: 01_Report.pdf, 03_AI_Evidence.pdf, 04_Demo.txt
+
+---
+
+Hello,
+
+Please find my TSIS #01 submission for Software Engineering 1 attached.
+
+- 01_Report.pdf: requirements, backlog, privacy and ethics review, design and UML,
+  traceability and test evidence, agentic review, launch evidence and reflection
+- 02 Repository: https://github.com/GhostInTheGit/webpage
+  (source, README.md, AGENTS.md, diagram sources in docs/diagrams, MIT licence;
+  release tags v1.0.0, v1.1.0, v1.1.1)
+- 03_AI_Evidence.pdf: six AI exchanges with exact prompts, full replies and my evaluation
+- 04_Demo.txt: public URL, final commit, known limitations (no login needed)
+
+Website: https://nurzhan.freedev.app
+Vibe-coding platform: Claude (claude.ai and the Claude desktop app)
+
+I am submitting after the 6 December deadline because of a university event.
+
+Kind regards,
+Nurzhan Abdik
+Information Systems, KBTU, 3rd year

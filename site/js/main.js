@@ -3,8 +3,8 @@
  * Order: shared layout -> page content (with translation keys) -> translations
  * -> reveal the page -> motion. Each page declares itself with <body data-page="...">.
  */
-import { init as initI18n } from './i18n.js';
-import { renderLayout } from './layout.js';
+import { init as initI18n, t } from './i18n.js';
+import { renderLayout, showToast } from './layout.js';
 
 const PAGE_MODULES = {
   home: () => import('./pages/home.js'),
@@ -26,7 +26,8 @@ async function start() {
     const module = await loader();
     module.init?.();
   }
-  await initI18n();
+  const languageFailed = await initI18n();
+  if (languageFailed) showToast(t('lang.loadError'));
 }
 
 start()

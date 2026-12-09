@@ -71,5 +71,5 @@ Never commit FTP passwords or put them in screenshots.
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Text and photos: © 2026 Nurzhan Abdyk, all rights reserved.
+Code: MIT (see `LICENSE`). Text and photos: © 2026 Nurzhan Abdik, all rights reserved.
 Built with AI assistance (Claude); every file was reviewed by the author. See `docs/ai-log/`.
